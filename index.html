@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kraken Finder</title>
+<meta name="description" content="Kraken Finder: a free EdgeTX Lua script that helps you find a lost FPV drone over ExpressLRS. Hot/cold signal, walking direction arrow and VTX-off. By KrakenFPVRC.">
+<meta property="og:title" content="Kraken Finder - find your lost FPV drone">
+<meta property="og:description" content="Free EdgeTX Lua for ExpressLRS radios. Color and black-and-white screens.">
+<meta property="og:image" content="assets/kraken.png">
+<link rel="icon" href="assets/kraken.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0907;--panel:#16130c;--line:#3a2f17;--gold:#f2c14e;--gold2:#c9962b;--ink:#f3ecdc;--dim:#a89c82}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.num{font-family:"Chakra Petch",sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:radial-gradient(120% 90% at 75% 20%,#2a1f08 0%,var(--bg) 60%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:56px 48px}
+.hero img{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 10px 40px rgba(242,193,78,.25))}
+.tag{color:var(--gold);font:700 14px "Chakra Petch";letter-spacing:.04em}
+h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--gold)}
+.lead{font-size:19px;color:var(--ink);max-width:34em}
+.total{margin-top:22px;color:var(--dim);font-size:15px}
+.total b{color:var(--gold);font:700 22px "Chakra Petch"}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:36px}.hero img{max-width:260px;order:-1}}
+
+.dl{padding:48px 0}
+.dl .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:26px;line-height:1.1}
+.card p{margin:0;color:var(--dim)}
+.radios{color:var(--ink)!important}
+.btn{display:inline-block;margin-top:auto;text-align:center;background:var(--gold);color:#0a0907;font-weight:700;font-size:19px;padding:14px 18px;border-radius:4px;text-decoration:none}
+.btn:hover,.btn:focus-visible{background:#ffd36a;outline:2px solid var(--gold);outline-offset:3px}
+.count{color:var(--dim);font-size:14px}
+.count .num{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="tag">FREE EDGETX LUA · BY KRAKENFPVRC</div>
+      <h1>Kraken Finder</h1>
+      <p class="lead">Lost your quad in the weeds? Your radio turns into a hot/cold detector over ExpressLRS. It tells you to keep going or turn around, and can switch the VTX off so it doesn't cook while you search.</p>
+      <div class="total"><b id="total">–</b> downloads so far</div>
+    </div>
+    <img src="assets/kraken.png" alt="Kraken FPV octopus logo">
+  </div>
+</header>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h2>Color screens</h2>
+        <p class="radios">RadioMaster TX15, TX16S, HelloRadioSky V15 / V12 and other color EdgeTX radios.</p>
+        <p>Zip with the script and its pictures. Touch buttons on touchscreen radios.</p>
+        <a class="btn" id="dl-color" href="#">Download for color</a>
+        <div class="count"><span class="num" id="c-color">–</span> downloads</div>
+      </div>
+      <div class="card">
+        <h2>Black-and-white screens</h2>
+        <p class="radios">RadioMaster GX12, Boxer, Pocket, Zorro and other 128×64 EdgeTX radios.</p>
+        <p>One .lua file. Hold ENTER to switch the VTX off.</p>
+        <a class="btn" id="dl-bw" href="#">Download for B&amp;W</a>
+        <div class="count"><span class="num" id="c-bw">–</span> downloads</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.guide{background:var(--panel);border-block:1px solid var(--line);padding:48px 0}
+.guide h2,.soon h2{font-size:34px;margin:0 0 20px;color:var(--gold)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.steps li{border-top:2px solid var(--gold2);padding-top:12px}
+.steps h3{margin:0 0 6px;font-size:20px}
+.steps p{margin:0;color:var(--dim)}
+code{background:#000;color:var(--gold);padding:1px 6px;border-radius:3px;font-size:14px}
+.note{margin-top:24px;color:var(--dim);font-size:15px}
+</style>
+<section class="guide">
+  <div class="wrap">
+    <h2>Quick guide</h2>
+    <ol class="steps">
+      <li><h3>Copy it to the radio</h3><p>Plug the radio into a computer (USB storage). <b>Color:</b> unzip and copy the <code>SCRIPTS</code> folder onto the SD card. <b>B&amp;W:</b> put the .lua in <code>SCRIPTS/TOOLS</code>. Eject before unplugging.</p></li>
+      <li><h3>Discover sensors once</h3><p>Power up the quad, then on the radio go to the model's <b>Telemetry</b> page and pick <b>Discover new sensors</b>. One time per model. Without it the Finder runs in rough mode.</p></li>
+      <li><h3>Open it</h3><p>SYS → <b>Tools</b> → <b>Kraken Finder</b>. Plug in the lost quad's battery if you can, or just start walking.</p></li>
+      <li><h3>Walk it in</h3><p>COLD → COOL → WARMER → HOT → ON IT. The arrow says <b>keep going</b> or <b>turn around</b>, and the beeps speed up as you get close. ENTER mutes.</p></li>
+      <li><h3>Kill the VTX</h3><p>Tap the VTX button (color) or hold ENTER (B&amp;W) to put the VTX in pit mode. It turns back on when you leave the Finder. Needs Betaflight with telemetry on.</p></li>
+    </ol>
+    <p class="note">Needs EdgeTX and an ExpressLRS receiver. Free to use, please share this page and not the files, so friends always get the latest version.</p>
+  </div>
+</section>
+
+<style>
+.soon{padding:48px 0}
+.soon .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.soon .item{border:1px dashed var(--gold2);border-radius:6px;padding:18px}
+.soon h3{margin:0 0 4px;font-size:21px;color:var(--ink)}
+.soon p{margin:0;color:var(--dim);font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:15px}
+</style>
+<section class="soon">
+  <div class="wrap">
+    <h2>More coming soon</h2>
+    <div class="grid">
+      <div class="item"><h3>Kraken Tuner</h3><p>Rates, PIDs and VTX from the radio, no computer.</p></div>
+      <div class="item"><h3>Kraken Battery</h3><p>One big average cell voltage, with a land-now warning.</p></div>
+      <div class="item"><h3>Kraken Tricks</h3><p>Your radio calls out the tricks you hit.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Made by <a href="https://www.youtube.com/@KrakenFPVRC">KrakenFPVRC on YouTube</a>. Fly safe, find your quads.</div>
+</footer>
+
+<script>
+{
+  const OWNER = "KrakenFpv", REPO = "kraken-finder";
+  const files = { color: "KrakenFinder-Color.zip", bw: "KrakenFinder-BW.lua" };
+  const base = `https://github.com/${OWNER}/${REPO}/releases/latest/download/`;
+  document.getElementById("dl-color").href = base + files.color;
+  document.getElementById("dl-bw").href = base + files.bw;
+
+  // download counts come from GitHub's own counter on the release files
+  fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`)
+    .then(r => r.ok ? r.json() : [])
+    .then(rels => {
+      const n = { color: 0, bw: 0 };
+      for (const rel of rels) for (const a of rel.assets || []) {
+        if (/color/i.test(a.name)) n.color += a.download_count;
+        else if (/bw/i.test(a.name)) n.bw += a.download_count;
+      }
+      document.getElementById("c-color").textContent = n.color;
+      document.getElementById("c-bw").textContent = n.bw;
+      document.getElementById("total").textContent = n.color + n.bw;
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
