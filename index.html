@@ -69,7 +69,7 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
       <div class="card">
         <h2>Black-and-white screens</h2>
         <p class="radios">RadioMaster GX12, Boxer, Pocket, Zorro and other 128×64 EdgeTX radios.</p>
-        <p>One .lua file. Hold ENTER to switch the VTX off.</p>
+        <p>Zip with one .lua file. Hold ENTER to switch the VTX off.</p>
         <a class="btn" id="dl-bw" href="#">Download for B&amp;W</a>
         <div class="count"><span class="num" id="c-bw">–</span> downloads</div>
       </div>
@@ -91,7 +91,7 @@ code{background:#000;color:var(--gold);padding:1px 6px;border-radius:3px;font-si
   <div class="wrap">
     <h2>Quick guide</h2>
     <ol class="steps">
-      <li><h3>Copy it to the radio</h3><p>Plug the radio into a computer (USB storage). <b>Color:</b> unzip and copy the <code>SCRIPTS</code> folder onto the SD card. <b>B&amp;W:</b> put the .lua in <code>SCRIPTS/TOOLS</code>. Eject before unplugging.</p></li>
+      <li><h3>Copy it to the radio</h3><p>Plug the radio into a computer (USB storage). <b>Color:</b> unzip and copy the <code>SCRIPTS</code> folder onto the SD card. <b>B&amp;W:</b> same, unzip and copy the <code>SCRIPTS</code> folder. Eject before unplugging.</p></li>
       <li><h3>Discover sensors once</h3><p>Power up the quad, then on the radio go to the model's <b>Telemetry</b> page and pick <b>Discover new sensors</b>. One time per model. Without it the Finder runs in rough mode.</p></li>
       <li><h3>Open it</h3><p>SYS → <b>Tools</b> → <b>Kraken Finder</b>. Plug in the lost quad's battery if you can, or just start walking.</p></li>
       <li><h3>Walk it in</h3><p>COLD → COOL → WARMER → HOT → ON IT. The arrow says <b>keep going</b> or <b>turn around</b>, and the beeps speed up as you get close. ENTER mutes.</p></li>
@@ -127,7 +127,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-siz
 <script>
 {
   const OWNER = "KrakenFpv", REPO = "kraken-finder";
-  const files = { color: "KrakenFinder-Color.zip", bw: "KrakenFinder-BW.lua" };
+  const files = { color: "KrakenFinder-Color.zip", bw: "KrakenFinder-BW.zip" };
   const base = `https://github.com/${OWNER}/${REPO}/releases/latest/download/`;
   document.getElementById("dl-color").href = base + files.color;
   document.getElementById("dl-bw").href = base + files.bw;
