@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kraken Finder</title>
-<meta name="description" content="Kraken Finder: a free EdgeTX Lua script that helps you find a lost FPV drone over ExpressLRS. Hot/cold signal, walking direction arrow and VTX-off. By KrakenFPVRC.">
-<meta property="og:title" content="Kraken Finder - find your lost FPV drone">
-<meta property="og:description" content="Free EdgeTX Lua for ExpressLRS radios. Color and black-and-white screens.">
+<title>Kraken Tools</title>
+<meta name="description" content="Kraken Tools: free EdgeTX Lua tools for FPV pilots. Kraken Finder helps you find a lost drone over ExpressLRS, more tools on the way. By KrakenFPVRC.">
+<meta property="og:title" content="Kraken Tools - free EdgeTX tools for FPV">
+<meta property="og:description" content="Free EdgeTX Lua tools for ExpressLRS radios. Color and black-and-white screens.">
 <meta property="og:image" content="assets/kraken.png">
 <link rel="icon" href="assets/kraken.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,7 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
 
 .dl{padding:48px 0}
 .dl .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.toolname{font-size:34px;margin:0 0 20px;color:var(--gold)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px}
 .card h2{margin:0;font-size:26px;line-height:1.1}
 .card p{margin:0;color:var(--dim)}
@@ -48,8 +49,8 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
   <div class="wrap">
     <div>
       <div class="tag">FREE EDGETX LUA · BY KRAKENFPVRC</div>
-      <h1>Kraken Finder</h1>
-      <p class="lead">Lost your quad in the weeds? Your radio turns into a hot/cold detector over ExpressLRS. It tells you to keep going or turn around, and can switch the VTX off so it doesn't cook while you search.</p>
+      <h1>Kraken Tools</h1>
+      <p class="lead">Free EdgeTX Lua tools for FPV pilots, made by KrakenFPVRC. First up: <b>Kraken Finder</b>. Lost your quad in the weeds? Your radio turns into a hot/cold detector over ExpressLRS. It tells you to keep going or turn around, and can switch the VTX off so it doesn't cook while you search.</p>
       <div class="total"><b id="total">–</b> downloads so far</div>
     </div>
     <img src="assets/kraken.png" alt="Kraken FPV octopus logo">
@@ -58,6 +59,7 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
 
 <section class="dl">
   <div class="wrap">
+    <h2 class="toolname">Kraken Finder</h2>
     <div class="grid">
       <div class="card">
         <h2>Color screens</h2>
@@ -89,13 +91,13 @@ code{background:#000;color:var(--gold);padding:1px 6px;border-radius:3px;font-si
 </style>
 <section class="guide">
   <div class="wrap">
-    <h2>Quick guide</h2>
+    <h2>Kraken Finder quick guide</h2>
     <ol class="steps">
       <li><h3>Copy it to the radio</h3><p>Plug the radio into a computer (USB storage). <b>Color:</b> unzip and copy the <code>SCRIPTS</code> folder onto the SD card. <b>B&amp;W:</b> same, unzip and copy the <code>SCRIPTS</code> folder. Eject before unplugging.</p></li>
-      <li><h3>Discover sensors once</h3><p>Power up the quad, then on the radio go to the model's <b>Telemetry</b> page and pick <b>Discover new sensors</b>. One time per model. Without it the Finder runs in rough mode.</p></li>
+      <li><h3>Discover sensors once</h3><p>Power up the quad, then on the radio go to the model's <b>Telemetry</b> page and pick <b>Discover new sensors</b>. One time per model. Without it Kraken Finder runs in rough mode.</p></li>
       <li><h3>Open it</h3><p>SYS → <b>Tools</b> → <b>Kraken Finder</b>. Plug in the lost quad's battery if you can, or just start walking.</p></li>
       <li><h3>Walk it in</h3><p>COLD → COOL → WARMER → HOT → ON IT. The arrow says <b>keep going</b> or <b>turn around</b>, and the beeps speed up as you get close. ENTER mutes.</p></li>
-      <li><h3>Kill the VTX</h3><p>Tap the VTX button (color) or hold ENTER (B&amp;W) to put the VTX in pit mode. It turns back on when you leave the Finder. Needs Betaflight with telemetry on.</p></li>
+      <li><h3>Kill the VTX</h3><p>Tap the VTX button (color) or hold ENTER (B&amp;W) to put the VTX in pit mode. It turns back on when you leave Kraken Finder. Needs Betaflight with telemetry on.</p></li>
     </ol>
     <p class="note">Needs EdgeTX and an ExpressLRS receiver. Free to use, please share this page and not the files, so friends always get the latest version.</p>
   </div>
@@ -121,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-siz
 </section>
 
 <footer>
-  <div class="wrap">Made by <a href="https://www.youtube.com/@KrakenFPVRC">KrakenFPVRC on YouTube</a>. Fly safe, find your quads.</div>
+  <div class="wrap">Made by <a href="https://www.youtube.com/@KrakenFPVRC">KrakenFPVRC on YouTube</a>. Fly safe, find your quads. Kraken Tools.</div>
 </footer>
 
 <script>
