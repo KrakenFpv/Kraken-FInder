@@ -107,6 +107,13 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
         <div class="count"><span class="num" id="tc-tx16s">–</span> downloads</div>
       </div>
       <div class="card">
+        <h2>HelloRadioSky V12</h2>
+        <p class="radios">V12 and V12 Max. Button-driven Tuner drawn big in color for the small screen. <b>Just released, tell me how it feels.</b></p>
+        <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
+        <a class="btn" id="tdl-v12" href="downloads/KrakenTuner-V12.zip" download>Download for V12</a>
+        <div class="count"><span class="num" id="tc-v12">–</span> downloads</div>
+      </div>
+      <div class="card">
         <h2>Black-and-white screens</h2>
         <p class="radios">RadioMaster GX12, Zorro and other 128×64 EdgeTX radios.</p>
         <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
@@ -230,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-siz
 
   // Kraken Tuner counts come from our own little counter (counts one per person per day)
   const CNT = "https://kraken-counter.krakenfpv.workers.dev";
-  const TUNERS = ["v15", "tx15", "bw", "tx16s", "kftx16s"];
+  const TUNERS = ["v15", "tx15", "bw", "tx16s", "kftx16s", "v12"];
   function showTuner(c) {
     for (const k of TUNERS) document.getElementById("tc-" + k).textContent = c[k] || 0;
     tunerTotal = c.total || 0; showTotal();
