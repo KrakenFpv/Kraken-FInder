@@ -100,6 +100,13 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
         <div class="count"><span class="num" id="tc-tx15">–</span> downloads</div>
       </div>
       <div class="card">
+        <h2>RadioMaster TX16S MK3</h2>
+        <p class="radios">New big-screen build for the MK3's 800×480 display. <b>Just released, tell me how it looks.</b></p>
+        <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
+        <a class="btn" id="tdl-tx16s" href="downloads/KrakenTuner-TX16S-MK3.zip" download>Download for TX16S MK3</a>
+        <div class="count"><span class="num" id="tc-tx16s">–</span> downloads</div>
+      </div>
+      <div class="card">
         <h2>Black-and-white screens</h2>
         <p class="radios">RadioMaster GX12, Zorro and other 128×64 EdgeTX radios.</p>
         <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
@@ -117,7 +124,7 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
     <div class="grid">
       <div class="card">
         <h2>Color screens</h2>
-        <p class="radios">RadioMaster TX15, TX16S, HelloRadioSky V15 and other color EdgeTX radios.</p>
+        <p class="radios">RadioMaster TX15, HelloRadioSky V15 and other 480×272 color EdgeTX radios.</p>
         <p>Zip with the script and its pictures. Touch buttons on touchscreen radios.</p>
         <a class="btn" id="dl-color" href="#">Download for color</a>
         <div class="count"><span class="num" id="c-color">–</span> downloads</div>
@@ -128,6 +135,13 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
         <p>Zip with the script, its pictures and a V12 read-me.</p>
         <a class="btn" id="dl-v12" href="#">Download for V12</a>
         <div class="count"><span class="num" id="c-v12">–</span> downloads</div>
+      </div>
+      <div class="card">
+        <h2>RadioMaster TX16S MK3</h2>
+        <p class="radios">New big-screen build for the MK3's 800×480 display. <b>Just released, tell me how it looks.</b></p>
+        <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
+        <a class="btn" id="tdl-kftx16s" href="downloads/KrakenFinder-TX16S-MK3.zip" download>Download for TX16S MK3</a>
+        <div class="count"><span class="num" id="tc-kftx16s">–</span> downloads</div>
       </div>
       <div class="card">
         <h2>Black-and-white screens</h2>
@@ -216,7 +230,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-siz
 
   // Kraken Tuner counts come from our own little counter (counts one per person per day)
   const CNT = "https://kraken-counter.krakenfpv.workers.dev";
-  const TUNERS = ["v15", "tx15", "bw"];
+  const TUNERS = ["v15", "tx15", "bw", "tx16s", "kftx16s"];
   function showTuner(c) {
     for (const k of TUNERS) document.getElementById("tc-" + k).textContent = c[k] || 0;
     tunerTotal = c.total || 0; showTotal();
