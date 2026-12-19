@@ -6,7 +6,8 @@ Free EdgeTX Lua tools by [KrakenFPVRC](https://www.youtube.com/@KrakenFPVRC) for
 
 Kraken Finder downloads:
 
-- Color radios (TX15, TX16S, V15, V12...): `KrakenFinder-Color.zip`
+- Color radios (TX15, TX16S, V15...): `KrakenFinder-Color.zip`
+- HelloRadioSky V12: `KrakenFinder-V12.zip`
 - Black-and-white radios (GX12, Boxer, Pocket, Zorro...): `KrakenFinder-BW.zip`
 
 Grab them from the latest release.

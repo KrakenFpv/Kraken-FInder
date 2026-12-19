@@ -63,10 +63,17 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
     <div class="grid">
       <div class="card">
         <h2>Color screens</h2>
-        <p class="radios">RadioMaster TX15, TX16S, HelloRadioSky V15 / V12 and other color EdgeTX radios.</p>
+        <p class="radios">RadioMaster TX15, TX16S, HelloRadioSky V15 and other color EdgeTX radios.</p>
         <p>Zip with the script and its pictures. Touch buttons on touchscreen radios.</p>
         <a class="btn" id="dl-color" href="#">Download for color</a>
         <div class="count"><span class="num" id="c-color">–</span> downloads</div>
+      </div>
+      <div class="card">
+        <h2>HelloRadioSky V12</h2>
+        <p class="radios">V12 and V12 Max. Same Kraken Finder, fitted to the V12 screen, with key controls for the no-touch Max.</p>
+        <p>Zip with the script, its pictures and a V12 read-me.</p>
+        <a class="btn" id="dl-v12" href="#">Download for V12</a>
+        <div class="count"><span class="num" id="c-v12">–</span> downloads</div>
       </div>
       <div class="card">
         <h2>Black-and-white screens</h2>
@@ -129,23 +136,26 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-siz
 <script>
 {
   const OWNER = "KrakenFpv", REPO = "kraken-finder";
-  const files = { color: "KrakenFinder-Color.zip", bw: "KrakenFinder-BW.zip" };
+  const files = { color: "KrakenFinder-Color.zip", bw: "KrakenFinder-BW.zip", v12: "KrakenFinder-V12.zip" };
   const base = `https://github.com/${OWNER}/${REPO}/releases/latest/download/`;
   document.getElementById("dl-color").href = base + files.color;
   document.getElementById("dl-bw").href = base + files.bw;
+  document.getElementById("dl-v12").href = base + files.v12;
 
   // download counts come from GitHub's own counter on the release files
   fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`)
     .then(r => r.ok ? r.json() : [])
     .then(rels => {
-      const n = { color: 0, bw: 0 };
+      const n = { color: 0, bw: 0, v12: 0 };
       for (const rel of rels) for (const a of rel.assets || []) {
-        if (/color/i.test(a.name)) n.color += a.download_count;
+        if (/v12/i.test(a.name)) n.v12 += a.download_count;
+        else if (/color/i.test(a.name)) n.color += a.download_count;
         else if (/bw/i.test(a.name)) n.bw += a.download_count;
       }
       document.getElementById("c-color").textContent = n.color;
       document.getElementById("c-bw").textContent = n.bw;
-      document.getElementById("total").textContent = n.color + n.bw;
+      document.getElementById("c-v12").textContent = n.v12;
+      document.getElementById("total").textContent = n.color + n.bw + n.v12;
     })
     .catch(() => {});
 }
