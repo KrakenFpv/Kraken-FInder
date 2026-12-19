@@ -52,7 +52,7 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
       <h1>Kraken Tools</h1>
       <p class="lead">Free EdgeTX Lua tools for FPV pilots, made by KrakenFPVRC. <b>Kraken Tuner</b> changes your Betaflight rates, PIDs and VTX right from the radio, no laptop. <b>Kraken Finder</b> turns your radio into a hot/cold detector when you lose a quad in the weeds.</p>
       <p class="jump"><a href="#tuner">Kraken Tuner</a> · <a href="#finder">Kraken Finder</a></p>
-      <div class="total"><b id="total">–</b> Kraken Finder downloads so far</div>
+      <div class="total"><b id="total">–</b> downloads so far</div>
     </div>
     <img src="assets/kraken.png" alt="Kraken FPV octopus logo">
   </div>
@@ -89,19 +89,22 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1;margin:.15em 0 .2em;color:var(--
         <h2>HelloRadioSky V15</h2>
         <p class="radios">V15 Ultra on EdgeTX 2.12. Full color home screen with touch tiles.</p>
         <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
-        <a class="btn" href="downloads/KrakenTuner-V15.zip" download>Download for V15</a>
+        <a class="btn" id="tdl-v15" href="downloads/KrakenTuner-V15.zip" download>Download for V15</a>
+        <div class="count"><span class="num" id="tc-v15">–</span> downloads</div>
       </div>
       <div class="card">
         <h2>RadioMaster TX15</h2>
         <p class="radios">RadioMaster TX15 on EdgeTX. Full color home screen with touch tiles.</p>
         <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
-        <a class="btn" href="downloads/KrakenTuner-TX15.zip" download>Download for TX15</a>
+        <a class="btn" id="tdl-tx15" href="downloads/KrakenTuner-TX15.zip" download>Download for TX15</a>
+        <div class="count"><span class="num" id="tc-tx15">–</span> downloads</div>
       </div>
       <div class="card">
         <h2>Black-and-white screens</h2>
         <p class="radios">RadioMaster GX12, Zorro and other 128×64 EdgeTX radios.</p>
         <p>Unzip and copy the <code>SCRIPTS</code> folder onto the SD card.</p>
-        <a class="btn" href="downloads/KrakenTuner-BW.zip" download>Download for B&amp;W</a>
+        <a class="btn" id="tdl-bw" href="downloads/KrakenTuner-BW.zip" download>Download for B&amp;W</a>
+        <div class="count"><span class="num" id="tc-bw">–</span> downloads</div>
       </div>
     </div>
     <p class="note" style="margin-top:20px">Open it from SYS → <b>Tools</b> → <b>Kraken Tuner</b>. Power the quad first for live settings. Props off while you tune.</p>
@@ -186,6 +189,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-siz
 <script>
 {
   const OWNER = "KrakenFpv", REPO = "kraken-finder";
+  let finderTotal = 0, tunerTotal = 0;
+  const showTotal = () => { document.getElementById("total").textContent = finderTotal + tunerTotal; };
   const files = { color: "KrakenFinder-Color.zip", bw: "KrakenFinder-BW.zip", v12: "KrakenFinder-V12.zip" };
   const base = `https://github.com/${OWNER}/${REPO}/releases/latest/download/`;
   document.getElementById("dl-color").href = base + files.color;
@@ -205,9 +210,22 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-siz
       document.getElementById("c-color").textContent = n.color;
       document.getElementById("c-bw").textContent = n.bw;
       document.getElementById("c-v12").textContent = n.v12;
-      document.getElementById("total").textContent = n.color + n.bw + n.v12;
+      finderTotal = n.color + n.bw + n.v12; showTotal();
     })
     .catch(() => {});
+
+  // Kraken Tuner counts come from our own little counter (counts one per person per day)
+  const CNT = "https://kraken-counter.krakenfpv.workers.dev";
+  const TUNERS = ["v15", "tx15", "bw"];
+  function showTuner(c) {
+    for (const k of TUNERS) document.getElementById("tc-" + k).textContent = c[k] || 0;
+    tunerTotal = c.total || 0; showTotal();
+  }
+  fetch(CNT + "/count").then(r => r.ok ? r.json() : null).then(c => { if (c) showTuner(c); }).catch(() => {});
+  for (const k of TUNERS) document.getElementById("tdl-" + k).addEventListener("click", () => {
+    fetch(CNT + "/hit/" + k, { method: "POST", keepalive: true })
+      .then(r => r.ok ? r.json() : null).then(c => { if (c) showTuner(c); }).catch(() => {});
+  });
 }
 </script>
 </body>
